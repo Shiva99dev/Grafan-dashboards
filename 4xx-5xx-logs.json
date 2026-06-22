@@ -1,0 +1,66 @@
+{
+  "kind": "Panel",
+  "spec": {
+    "id": 1,
+    "title": "4xx/5xx-logs",
+    "description": "",
+    "links": [],
+    "data": {
+      "kind": "QueryGroup",
+      "spec": {
+        "queries": [
+          {
+            "kind": "PanelQuery",
+            "spec": {
+              "query": {
+                "kind": "DataQuery",
+                "version": "v0",
+                "group": "loki",
+                "datasource": {
+                  "name": "P8E80F9AEF21F6940"
+                },
+                "spec": {
+                  "direction": "backward",
+                  "editorMode": "code",
+                  "expr": "{app=\"doshanivaran-be\"}\r\n|= \"Status:\"\r\n|~ \"Status:400|Status:401|Status:403|Status:404|Status:500|Status:502|Status:503|Status:504\"",
+                  "queryType": "range"
+                }
+              },
+              "refId": "A",
+              "hidden": false
+            }
+          }
+        ],
+        "transformations": [],
+        "queryOptions": {}
+      }
+    },
+    "vizConfig": {
+      "kind": "VizConfig",
+      "group": "logs",
+      "version": "13.0.2",
+      "spec": {
+        "options": {
+          "showTime": false,
+          "timestampResolution": "ms",
+          "showLevel": true,
+          "wrapLogMessage": false,
+          "unwrappedColumns": false,
+          "prettifyLogMessage": true,
+          "enableLogDetails": true,
+          "showFieldSelector": false,
+          "enableInfiniteScrolling": false,
+          "showControls": false,
+          "dedupStrategy": "none",
+          "sortOrder": "Descending",
+          "detailsMode": "sidebar",
+          "fontSize": "small"
+        },
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        }
+      }
+    }
+  }
+}
